@@ -136,6 +136,14 @@
     "次は 井野": "next ino japanese.png",
    
   };
+  const bigTypeImages = {
+    "普通": "futsu_en.png",     // ← 「普通 LOCAL」の画像ファイル名
+  };
+
+  // 次駅が「なし（始発）」のときの、でっかい行先画像（高さ96px）
+  const bigDestImages = {
+    "高崎": "shimmaebashi_big.png",
+  };
 
   function selectPreset() {
     const val = document.getElementById("presetSelect").value;
@@ -153,15 +161,25 @@
     const destName = document.getElementById("destSelect").value;
     const nextName = document.getElementById("nextSelect").value;
 
-    document.getElementById("img-type").src = partImages[typeName];
-    document.getElementById("img-dest").src = partImages[destName];
     
+    const typeImg = document.getElementById("img-type");
+    const destImg = document.getElementById("img-dest");
     const nextImg = document.getElementById("img-next");
-    if (nextName === "なし" && !partImages["なし"]) {
-      nextImg.style.visibility = "hidden";
+    if (nextName === "なし") {
+      // 次駅が「なし（始発）」のとき
+      typeImg.src = bigTypeImages[typeName] || partImages[typeName];
+      nextImg.style.display = "none";
+      destImg.style.height = "96px";
+      destImg.src = bigDestImages[destName] || partImages[destName];
     } else {
-      nextImg.style.visibility = "visible";
+      // 次駅があるとき（走行中）
+      typeImg.src = partImages[typeName];
+      nextImg.style.display = "block";
+      nextImg.style.height = "48px";
       nextImg.src = partImages[nextName];
+
+      destImg.style.height = "48px";
+      destImg.src = partImages[destName];
     }
   }
 
