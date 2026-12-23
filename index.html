@@ -101,7 +101,7 @@
     </select>
     
     <select id="stripeSelect" onchange="updateStripe()">
-      <option value="107">帯：107系色</option> <!-- ★これを一番上に追加！ -->
+      <option value="107">帯：107系色（緑＋ピンク赤）</option> <!-- ★これを一番上に追加！ -->
       <option value="shonan">帯：湘南色（緑＋オレンジ）</option>
     </select>
     
@@ -169,7 +169,14 @@
   "107": "linear-gradient(180deg, #008b45 0%, #008b45 50%, #e62e6b 50%, #e62e6b 100%)",
   "shonan": "linear-gradient(180deg, #008b45 0%, #008b45 50%, #ff6600 50%, #ff6600 100%)",  
 　 };
-
+  
+　function updateStripe() {
+  const selected = document.getElementById("stripeSelect").value;
+  const stripes = document.querySelectorAll(".side-stripe");
+  stripes.forEach(s => {
+    s.style.background = stripeColors[selected];
+  });
+}
   function selectPreset() {
     const val = document.getElementById("presetSelect").value;
     if (!val) return;
