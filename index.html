@@ -99,6 +99,12 @@
       <option value="次は 袋倉">次駅：次は 袋倉</option>
       <option value="次は 大前">次駅：次は 大前</option>
     </select>
+    
+    <select id="stripeSelect" onchange="updateStripe()">
+      <option value="107">帯：107系色</option> <!-- ★これを一番上に追加！ -->
+      <option value="shonan">帯：湘南色（緑＋オレンジ）</option>
+    </select>
+    
   </div>
     <div class="train-body">
     <!-- 2. 外側の窓 -->
@@ -158,6 +164,11 @@
     "大前": "omae_big.png",
     "万座・鹿沢口": "manzakazawaguchi_big.png",
     "高崎": "takasaki_big.png",
+
+  const stripeColors = {
+  "107": "linear-gradient(180deg, #008b45 0%, #008b45 50%, #e62e6b 50%, #e62e6b 100%)",
+  "shonan": "linear-gradient(180deg, #008b45 0%, #008b45 50%, #ff6600 50%, #ff6600 100%)",
+  
     
   };
 
